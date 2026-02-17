@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Quiz App</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #eef5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; }
+
+    .quiz-box { background: #fff;padding: 20px;border-radius: 8px;box-shadow: 0 0px 11px rgba(0,0,0,0.2);text-align: center;width: 350px;}
+
+    h2 {margin-bottom: 15px;color: #333;}
+
+    input {padding: 8px;width: 80%;margin-top: 10px;border: 1px solid #ccc;border-radius: 5px;}
+
+    button {margin-top: 10px;padding: 10px;background: #1d2126;color: white;border: none;border-radius: 5px;cursor: pointer;}
+
+    #result {margin-top: 15px;font-weight: bold;}
+  </style>
+</head>
+<body>
+  <div class="quiz-box">
+    <h2>Quick Math Quiz</h2>
+    <p id="question"></p>
+    <input type="text" id="answer" placeholder="Type your answer">
+    <button onclick="checkAnswer()">Submit</button>
+    <p id="result"></p>
+    <p id="score"></p>
+  </div>
+
+  <script>
+    // Questions array
+    const questions = [
+      { q: "What is 1846 + 2845?", a: "4691" },
+      { q: "What is 51784 - 7357?", a: "44427" },
+      { q: "What is 24 x 18?", a: "432" },
+      { q: "What is 4691 ÷ 44427?", a: "0.10558894366038671" }];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    // Load first question
+    document.getElementById("question").innerHTML = questions[currentQuestion].q;
+
+    function checkAnswer() {
+      let answer = document.getElementById("answer").value;
+      let result = document.getElementById("result");
+
+      if (answer == questions[currentQuestion].a) {
+        result.innerHTML = "✅ Correct!";
+        result.style.color = "green";
+        score++;
+      } else {
+        result.innerHTML = "❌ Wrong!";
+        result.style.color = "red";
+      }
+
+      // Show score
+      document.getElementById("score").innerHTML = 
+        "Score: " + score + "/" + (currentQuestion + 1);
+
+      // Move to next question after 1 second
+      setTimeout(nextQuestion, 1000);
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      document.getElementById("answer").value = "";
+      document.getElementById("result").innerHTML = "";
+
+      if (currentQuestion < questions.length) {
+        document.getElementById("question").innerHTML = questions[currentQuestion].q;
+      } else {
+        document.getElementById("question").innerHTML = "🎉 Quiz Finished!";
+        document.getElementById("score").innerHTML = 
+          "Final Score: " + score + "/" + questions.length;
+        document.querySelector("button").style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
